@@ -1,0 +1,56 @@
+{
+  "number": "002",
+  "audience": "test",
+  "subject": "Clear Signal 002: Your ChatGPT plan runs out faster now",
+  "preheader": "Where to check what's left, plus a prompt that turns a 40-page HOA packet into one page. Five minutes.",
+  "hello": "Welcome back. Last issue's P.S. promised a prompt for the fine print, and it's here. First, a quick heads-up about your ChatGPT plan. Five minutes, then back to your clients.",
+  "oneThing": {
+    "title": "Your ChatGPT plan runs out faster now",
+    "points": [
+      {
+        "label": "What it is",
+        "text": "OpenAI found it had been undercounting how much its newest models, GPT-6.2 Astra and Sol, use. Now that it's fixed, the same work uses up your plan faster: about 40% faster on Astra and 25% on Sol. Nobody is billed for the past."
+      },
+      {
+        "label": "Also new this month",
+        "text": "ChatGPT is folding its Chat and Work tabs into one screen with one shared usage meter. It started with a few Pro users and reaches more plans this month. Quick Instant chats stay unlimited and don't count."
+      },
+      {
+        "label": "Try this",
+        "text": "Open Settings, then Usage, to see what's left and when it resets. Save the top model for the hard jobs, like a long contract or a market report, and use the quick one for everyday drafts so you don't run dry in a big listing week."
+      },
+      {
+        "label": "The fine print",
+        "text": "To make up for the change, OpenAI says Go, Plus, Pro and Business users each get one free banked reset of their limits. Save it for a heavy week."
+      }
+    ]
+  },
+  "field": {
+    "question": "\"Can I trust ChatGPT to read a contract for me?\"",
+    "answer": "Trust it as a fast first reader, not the final word. It's great at finding the dates, fees and odd clauses, and it can still miss or misread one. Ask it to point to the page for every claim, check the big ones yourself, and send anything legal to the right pro."
+  },
+  "quickHits": [
+    {
+      "title": "ChatGPT Dots is on Plus now",
+      "text": "OpenAI's helper that can book a table, draft an email or watch a page for price drops is rolling out to Plus. A new activity view shows what it's working on and lets you stop it. Start it on one small, low-stakes job."
+    },
+    {
+      "title": "Label your AI listing photos",
+      "text": "Instagram now limits who sees realistic AI images that aren't labeled, but the label itself doesn't cut reach, and cartoons and light edits don't need one. In California, AB 723 already asks you to label altered listing photos and show the original. Label it, keep the original, lose nothing."
+    },
+    {
+      "title": "Keep your chats out of training",
+      "text": "In ChatGPT, open Settings, then Data controls, and switch off \"Improve the model for everyone\". It covers new chats from then on. Business accounts aren't used for training to begin with."
+    },
+    {
+      "title": "Check what a rewrite quietly dropped",
+      "text": "Before ChatGPT polishes a listing description or a clause, jot a short must-keep list and save the original. Then ask it to compare old and new against your list and flag anything that went missing."
+    }
+  ],
+  "offer": {
+    "label": "For workshop alumni",
+    "heading": "A thank-you for being in the room",
+    "text": "You built your Second Brain with me at the workshop, so here's a thank-you: a free 30-minute session with me for any of your AI needs, big or small. A stuck prompt, a tool you're eyeing, or getting the rest of your team set up. Just reply \"call\" and we'll find a time."
+  },
+  "ps": "Next issue lands before the new year: a prompt that plans your first 90 days of 2027 from what actually worked this year."
+}

@@ -1,0 +1,14 @@
+{
+  "number": "002",
+  "date": "December 2026",
+  "title": "Decode the fine print",
+  "intro": "HOA packets, leases and disclosures run long, and the part that matters is usually on page 31. Copy this into ChatGPT, attach the document, and fill in the brackets. Black out names, addresses and account numbers first, or use a temporary chat.",
+  "prompt": "I'm a real estate agent. I'm attaching [an HOA packet, lease, disclosure or addendum]. I'll use what you give me to brief [a buyer, a seller, a tenant, or just me].\n\nRead the whole document before you answer. Then give me:\n1. A one-page summary in plain words: what it covers, who pays what, and the key dates and deadlines.\n2. Anything unusual, strict or costly, like fees, special assessments, rental limits, pet rules or penalties, with the page or section for each so I can check it.\n3. Five questions to ask before anyone signs, and who to ask (the HOA, the landlord, the lender or an attorney).\n\nIf something is unclear or missing, say so instead of guessing. This isn't legal advice, so flag anything a professional should look at.",
+  "promptNote": "What you'll get back: a one-page summary, the red flags with page numbers, and five questions to ask before signing.",
+  "secondBrain": {
+    "intro": "Got a Second Brain from Signal-Edge Steps? Run this one inside your Second Brain project in the ChatGPT desktop app. It reads your About me notes so the summary fits how you work, saves the questions to Daily notes, and saves the prompt, so next time you just say \"run Fine print\".",
+    "prompt": "Read the AGENTS.md rulebook in this folder first, then my About me notes. If they're empty, carry on without them.\nI'm attaching [an HOA packet, lease, disclosure or addendum]. I'll use what you give me to brief [a buyer, a seller, a tenant, or just me].\n\nRead the whole document before you answer. Give me a one-page summary in plain words (what it covers, who pays what, key dates and deadlines), anything unusual, strict or costly with the page or section for each, and five questions to ask before anyone signs, with who to ask. If something is unclear or missing, say so instead of guessing, and flag anything a professional should look at.\nKeep client names, addresses and account numbers out of anything you save. When we're done, save the five questions as today's note in Daily notes, labeled with the type of document only. Then save this prompt in Scripts and templates as \"Fine print\" and add it to My shortcuts in the AGENTS.md, so I can say \"run Fine print\" next time. Show me each change before you save it."
+  },
+  "homework": "Run it on one real document this week. Then hit reply and tell me the one thing it caught that you'd have missed.",
+  "step": 1
+}
