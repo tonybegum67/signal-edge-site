@@ -16,6 +16,8 @@ import { site } from "@/lib/site";
 // - An email with "audience": "test" goes only to the site's own mailbox, once per version of its content.
 // - An email with "audience": "everyone" goes to every subscriber who hasn't unsubscribed, read fresh
 //   from Supabase when it first goes out, so every sign-up up to that moment is included.
+// - Tony gets his own copy of every Clear Signal issue that goes to "everyone" (not of announcements),
+//   sent to him alone like every other copy, so nobody sees anyone else's address.
 // - Every send is recorded in newsletter_sends first, so a redeploy or retry never sends anyone the same email twice.
 //
 // Each call sends what it can in about three minutes and reports how many are left; the deploy calls again until none are.
@@ -67,6 +69,14 @@ async function testRecipient(db: Admin): Promise<Recipient> {
   return { email: ownerAddress, token: (data?.unsubscribe_token as string) ?? null };
 }
 
+// Every subscriber, plus Tony's own copy of an issue when he isn't on the list himself.
+async function everyoneFor(db: Admin, m: Mailing): Promise<Recipient[]> {
+  const list = await activeSubscribers(db, m.key);
+  if (m.kind !== "issue") return list;
+  if (list.some((r) => r.email.toLowerCase() === ownerAddress.toLowerCase())) return list;
+  return [...list, await testRecipient(db)];
+}
+
 // How many people are on the list right now, and where they signed up. Shown in the deploy log
 // after every send run, so the list size is easy to check. Counts only, never addresses.
 async function listSize(db: Admin) {
@@ -101,6 +111,7 @@ async function alreadySent(db: Admin, key: string) {
 
 // One email to send: a Clear Signal issue or an announcement.
 type Mailing = {
+  kind: "issue" | "announcement";
   name: string; // for the report: "001" or "workshop-dec"
   audience: Audience;
   key: string; // its key in newsletter_sends
@@ -119,12 +130,14 @@ function sendKey(base: string, audience: Audience, content: unknown) {
 function dueMailings(): Mailing[] {
   return [
     ...getIssueEmails().map((m) => ({
+      kind: "issue" as const,
       name: m.number,
       audience: m.audience,
       key: sendKey(m.number, m.audience, m),
       render: (o: { unsubscribeUrl: string; test: boolean }) => clearSignalIssueEmail(m, o),
     })),
     ...getAnnouncements().map((a) => ({
+      kind: "announcement" as const,
       name: a.slug,
       audience: a.audience,
       key: sendKey(`a-${a.slug}`, a.audience, a),
@@ -153,7 +166,7 @@ export async function POST(request: NextRequest) {
   try {
     for (const m of mailings) {
       const key = m.key;
-      const recipients = m.audience === "everyone" ? await activeSubscribers(db, key) : [await testRecipient(db)];
+      const recipients = m.audience === "everyone" ? await everyoneFor(db, m) : [await testRecipient(db)];
       const sent = await alreadySent(db, key);
       const todo = recipients.filter((r) => !sent.has(r.email.toLowerCase()));
       const row = { email: m.name, audience: m.audience, sent: 0, failed: 0, remaining: todo.length };
