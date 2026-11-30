@@ -52,7 +52,7 @@ The page and the email go out together:
 1. The newsletter run drafts the issue.
 2. The same run adds `content/clear-signal/NNN.json` and `content/clear-signal/email/NNN.json` (with `"audience": "test"`) on a new branch and opens a pull request with just those files.
 3. Tony reads the draft and merges the pull request. The merge deploys the site: the page goes live at `/clear-signal/NNN` and Tony gets a branded test copy of the email.
-4. When the test looks right, a one-line pull request changes `"audience"` to `"everyone"`. Merging it sends the issue to every subscriber.
+4. When the test looks right, a one-line pull request changes `"audience"` to `"everyone"`. Merging it sends the issue to every subscriber, and Tony gets his own copy of the real issue too.
 
 `clear-signal-sending.md` has the email file's format and how sending works.
 

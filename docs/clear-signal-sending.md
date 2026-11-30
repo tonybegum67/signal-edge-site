@@ -18,7 +18,7 @@ The email file's `audience` decides who gets it:
 | `audience` | Who gets it |
 |---|---|
 | `"test"` | Only tony@signal-edge.ai, marked [Test]. A new test goes out each time the issue's words change. |
-| `"everyone"` | Every subscriber in `newsletter_subscribers` who hasn't unsubscribed. |
+| `"everyone"` | Every subscriber in `newsletter_subscribers` who hasn't unsubscribed, plus Tony's own copy at tony@signal-edge.ai (Tony asked Nov 30). Each person gets the email on its own, so nobody sees another address. Announcements don't add Tony's copy. |
 
 So an issue goes out in two merges:
 
@@ -27,7 +27,7 @@ So an issue goes out in two merges:
 
 To get another test copy without changing any words, add `"testRound": 2` to the email file (then 3, and so on) and merge. It only matters while `audience` is `"test"`.
 
-After every send run, the deploy log's "Send due Clear Signal emails" step shows the list size: `"list": {"subscribed": N, "bySource": {...}}`, where the sources are `newsletter_form` (the Clear Signal sign-up), `prep_form` (the session prep form's opt-in) and `account` (My account). Counts only, never addresses.
+After every send run, the deploy log's "Send due Clear Signal emails" step shows the list size: `"list": {"subscribed": N, "bySource": {...}}`, where the sources are `newsletter_form` (the Clear Signal sign-up), `prep_form` (the session prep form's opt-in) and `account` (My account). Counts only, never addresses. The report's `sent` number for an issue includes Tony's own copy, so it is one more than the subscriber count when he isn't subscribed himself.
 
 Every send is written to `newsletter_sends` before the email goes, so a redeploy, a retry or a second merge never sends anyone the same issue twice. Someone who subscribes after an issue went out starts with the next issue, rather than getting an old one weeks later.
 
