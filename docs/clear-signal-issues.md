@@ -43,6 +43,8 @@ Write it in the Live Signal voice: plain, friendly, no jargon, no em dashes. The
 
 ChatGPT is the default (Tony, Nov 26: Casey Lesher's team all use ChatGPT). Every prompt, Second Brain version and how-to is written for ChatGPT and names ChatGPT, not "ChatGPT or Claude". Mention another tool only when the story is about that tool.
 
+The Work with Tony offer is a free 30-minute session with Tony for any of the reader's AI needs, with no prices (Tony, Nov 29). Readers so far are the Casey Lesher workshop team, so it reads as a warm thank-you to workshop alumni.
+
 ## How an issue goes out
 
 The page and the email go out together:
