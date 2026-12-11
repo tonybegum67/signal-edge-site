@@ -21,9 +21,19 @@ function text(formData: FormData, key: string, max: number): string {
   return String(formData.get(key) ?? "").trim().slice(0, max);
 }
 
-// Bots fill every field, people never see this one.
-function isBot(formData: FormData): boolean {
-  return text(formData, "website", 200) !== "";
+// Fastest a person can fill in each form, in seconds.
+const MIN_SECONDS = { newsletter: 2, prep: 5 } as const;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Bots fill every field (people never see "website"), or send the form back faster than
+// anyone could type it. "started" is set by the page once it loads; a missing or odd value
+// means the form wasn't filled in on our page.
+function isBot(formData: FormData, form: keyof typeof MIN_SECONDS): boolean {
+  if (text(formData, "website", 200) !== "") return true;
+  const started = Number(text(formData, "started", 20));
+  const elapsed = Date.now() - started;
+  if (!Number.isFinite(started) || started <= 0) return true;
+  return elapsed < MIN_SECONDS[form] * 1000 || elapsed > DAY_MS;
 }
 
 type Db = NonNullable<Awaited<ReturnType<typeof createClient>>>;
@@ -65,7 +75,7 @@ async function sendPrepNotice(answers: PrepAnswers) {
 export async function subscribe(_prev: FormState, formData: FormData): Promise<FormState> {
   const email = text(formData, "email", 254).toLowerCase();
   if (!EMAIL.test(email)) return { status: "error", message: "Add an email address like name@company.com." };
-  if (isBot(formData)) return { status: "done" };
+  if (isBot(formData, "newsletter")) return { status: "done" };
 
   const supabase = await createClient();
   if (!supabase) return { status: "error", message: NOT_ON };
@@ -80,7 +90,7 @@ export async function sendPrep(_prev: FormState, formData: FormData): Promise<Fo
   const email = text(formData, "email", 254).toLowerCase();
   if (!name) return { status: "error", message: "Add your name so we know who is coming." };
   if (!EMAIL.test(email)) return { status: "error", message: "Add an email address like name@company.com." };
-  if (isBot(formData)) return { status: "done" };
+  if (isBot(formData, "prep")) return { status: "done" };
 
   const supabase = await createClient();
   if (!supabase) return { status: "error", message: NOT_ON };
