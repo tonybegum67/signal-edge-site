@@ -5,6 +5,7 @@ import { prepNoticeEmail, type PrepAnswers } from "@/lib/emails/prep-notice";
 import { prepThanksEmail } from "@/lib/emails/prep-thanks";
 import { mailConfigured, ownerAddress, sendMail } from "@/lib/mail";
 import { site } from "@/lib/site";
+import { passedTurnstile } from "@/lib/turnstile";
 
 export type FormState = { status: "idle" | "done" | "error"; message?: string; already?: boolean };
 
@@ -16,6 +17,11 @@ const ROLES = new Set(["Agent", "Team lead or broker", "Operations or admin", "B
 
 const NOT_ON = "Forms aren't switched on yet. Check back soon.";
 const FAILED = "Something went wrong on our side. Give it another try in a minute.";
+const CHECK = "Please finish the quick human check above the button, then send again.";
+
+function humanToken(formData: FormData): string {
+  return String(formData.get("cf-turnstile-response") ?? "").slice(0, 4096);
+}
 
 function text(formData: FormData, key: string, max: number): string {
   return String(formData.get(key) ?? "").trim().slice(0, max);
@@ -76,6 +82,7 @@ export async function subscribe(_prev: FormState, formData: FormData): Promise<F
   const email = text(formData, "email", 254).toLowerCase();
   if (!EMAIL.test(email)) return { status: "error", message: "Add an email address like name@company.com." };
   if (isBot(formData, "newsletter")) return { status: "done" };
+  if (!(await passedTurnstile(humanToken(formData)))) return { status: "error", message: CHECK };
 
   const supabase = await createClient();
   if (!supabase) return { status: "error", message: NOT_ON };
@@ -91,6 +98,7 @@ export async function sendPrep(_prev: FormState, formData: FormData): Promise<Fo
   if (!name) return { status: "error", message: "Add your name so we know who is coming." };
   if (!EMAIL.test(email)) return { status: "error", message: "Add an email address like name@company.com." };
   if (isBot(formData, "prep")) return { status: "done" };
+  if (!(await passedTurnstile(humanToken(formData)))) return { status: "error", message: CHECK };
 
   const supabase = await createClient();
   if (!supabase) return { status: "error", message: NOT_ON };

@@ -31,6 +31,7 @@ jobs:
           {
             echo "NEXT_PUBLIC_SUPABASE_URL=${{ vars.NEXT_PUBLIC_SUPABASE_URL }}"
             echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}"
+            echo "NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ vars.TURNSTILE_SITE_KEY }}"
           } > .env.production
 
       - id: auth
@@ -56,6 +57,7 @@ jobs:
           SMTP_USER: ${{ vars.SMTP_USER }}
           CLEAR_SIGNAL_SENDING: ${{ vars.CLEAR_SIGNAL_SENDING }}
           STRIPE_BILLING: ${{ vars.STRIPE_BILLING }}
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
         run: |
           SECRETS=()
           ENV_ARGS=()
@@ -71,6 +73,11 @@ jobs:
             if [[ ! " ${SECRETS[*]} " =~ SUPABASE_SERVICE_ROLE_KEY= ]]; then
               SECRETS+=("SUPABASE_SERVICE_ROLE_KEY=supabase-service-role:latest")
             fi
+          fi
+          # The form human check switches on once TURNSTILE_SITE_KEY is set and the turnstile-secret
+          # secret exists (see docs/turnstile.md).
+          if [ -n "$TURNSTILE_SITE_KEY" ]; then
+            SECRETS+=("TURNSTILE_SECRET_KEY=turnstile-secret:latest")
           fi
           SECRET_ARGS=()
           if [ ${#SECRETS[@]} -gt 0 ]; then
