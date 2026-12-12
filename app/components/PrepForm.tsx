@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { site } from "@/lib/site";
 import { sendPrep, type FormState } from "../actions/forms";
+import { FormTimer } from "./FormTimer";
+import { HumanCheck } from "./HumanCheck";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -152,6 +154,8 @@ export function PrepForm() {
         </span>
       </label>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
+      <FormTimer />
+      <HumanCheck resetKey={state} />
       <p className="err" role="alert">
         {clientError || (state.status === "error" ? state.message : "")}
       </p>

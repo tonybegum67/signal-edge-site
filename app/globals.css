@@ -327,3 +327,7 @@ footer{border-top:1px solid var(--line);background:#060D18;color:#8794A6;font-si
 .issue-date{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7E8B9D}
 @media (max-width:520px){.issue-list a{grid-template-columns:auto 1fr}.issue-date{display:none}}
 .billing-choice{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Cloudflare's human check on the public forms (empty until Turnstile is switched on). */
+.human-check:empty { display: none; }
+.human-check { margin: 4px 0 2px; min-height: 65px; }

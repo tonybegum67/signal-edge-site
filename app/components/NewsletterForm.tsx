@@ -3,6 +3,8 @@
 import { useActionState, useState } from "react";
 import { site } from "@/lib/site";
 import { subscribe, type FormState } from "../actions/forms";
+import { FormTimer } from "./FormTimer";
+import { HumanCheck } from "./HumanCheck";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -33,6 +35,8 @@ export function NewsletterForm() {
         </div>
       )}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
+      <FormTimer />
+      <HumanCheck resetKey={state} />
       <p className="err" role="alert">
         {clientError || (state.status === "error" ? state.message : "")}
       </p>
