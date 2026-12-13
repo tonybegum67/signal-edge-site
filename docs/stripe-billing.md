@@ -65,3 +65,5 @@ show "Pro by card" within a few seconds. Cancel from **Manage billing** and the 
 
 Repeat steps 2 to 6 in live mode with live prices, a live webhook and a live restricted key, after a lawyer has
 looked at the terms. Stripe Tax is off; it needs a head office address and a registration first.
+
+Agent Edge packages use the same setup with their own prices: see `docs/agent-edge-checkout.md`.

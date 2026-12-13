@@ -1,11 +1,10 @@
-import Link from "next/link";
 import { HowWeWork } from "./components/HowWeWork";
 import { LessonDemo } from "./components/LessonDemo";
 import { Nav } from "./components/Nav";
 import { NewsletterForm } from "./components/NewsletterForm";
 import { PrepForm } from "./components/PrepForm";
+import { SiteFooter } from "./components/SiteFooter";
 import { Wave } from "./components/Wave";
-import { Wordmark } from "./components/Wordmark";
 import { site } from "@/lib/site";
 
 const heroWave = { base: 0.62, calm: 0.62, amp: 0.32, peak: 0.5, layers: 3, speed: 1 };
@@ -287,51 +286,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer>
-        <div className="in">
-          <div className="foot-top">
-            <div>
-              <Wordmark />
-              <p className="tagline">{site.description}</p>
-            </div>
-            <div>
-              <h4>Company</h4>
-              <ul>
-                <li><a href="#how">How we work</a></li>
-                <li><a href="#industries">Industries</a></li>
-                <li><a href="#results">Results</a></li>
-                <li><a href="#prep">Talk to us</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4>Learn</h4>
-              <ul>
-                <li><a href="#steps">Signal-Edge Steps</a></li>
-                <li><a href="#newsletter">{site.newsletterName}</a></li>
-                <li><Link href="/sign-in">Member sign-in</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4>Products</h4>
-              <ul>
-                {["Agent Edge", "TitleEdge", "TourCoach"].map((p) => (
-                  <li className="prod" key={p}>
-                    {p}
-                    <small>by Signal-Edge AI</small>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <div className="foot-bot">
-            <span>© {new Date().getFullYear()} Signal-Edge AI</span>
-            <span>
-              <Link href="/privacy">Privacy</Link>
-              <Link href="/terms">Terms</Link>
-            </span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

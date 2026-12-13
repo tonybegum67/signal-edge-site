@@ -1,6 +1,7 @@
 import type Stripe from "stripe";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { proPrices, type ProInterval } from "@/lib/stripe";
+import { isAgentEdgeSubscription } from "@/lib/agent-edge";
 
 // The member's Stripe customer, created on their first checkout and remembered in billing_customers.
 export async function customerFor(admin: SupabaseClient, stripe: Stripe, user: { id: string; email?: string }) {
@@ -53,6 +54,8 @@ export async function findProPrice(stripe: Stripe, interval: ProInterval) {
 // Always reads the subscription fresh from Stripe, so events arriving twice or out of order are harmless.
 export async function syncSubscription(admin: SupabaseClient, stripe: Stripe, subscriptionId: string) {
   const sub = await stripe.subscriptions.retrieve(subscriptionId);
+  // Agent Edge Run is a consulting retainer, not Second Brain Pro: never let it grant Pro.
+  if (isAgentEdgeSubscription(sub)) return "not_pro" as const;
   const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
 
   let userId = sub.metadata?.supabase_user_id || null;
