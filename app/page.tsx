@@ -205,7 +205,6 @@ export default function Home() {
                   </blockquote>
                   <figcaption>
                     <span className="who">Debbie Toohey · SolCal Properties</span>
-                    <span className="disc">Debbie is Tony&apos;s wife and business partner.</span>
                   </figcaption>
                 </figure>
               </div>
