@@ -1,0 +1,56 @@
+{
+  "number": "003",
+  "audience": "test",
+  "subject": "Clear Signal 003: There's a real estate kit inside ChatGPT now",
+  "preheader": "How to switch it on, plus the prompt I promised: your first 90 days of 2027. Five minutes.",
+  "hello": "Happy new year! The prompt I promised is here: it plans your first 90 days of 2027 from what actually worked last year. First, ChatGPT has a new kit made for agents. Five minutes, then back to your clients.",
+  "oneThing": {
+    "title": "There's a real estate kit inside ChatGPT now",
+    "points": [
+      {
+        "label": "What it is",
+        "text": "OpenAI made an add-on for ChatGPT called Real Estate Agent. It drafts listings, flyers and lead follow-ups, compares homes, tracks deal deadlines and virtually stages a room from a photo. It's on every plan from Free up to Business."
+      },
+      {
+        "label": "Try this",
+        "text": "On the ChatGPT website or desktop app, click Plugins in the sidebar, search for Real Estate Agent and install it. Then ask it to write up a listing you've already closed. You know that home cold, so you'll see right away what it gets right and where it slips."
+      },
+      {
+        "label": "If your office uses Follow Up Boss",
+        "text": "There's a plugin for that too. Ask for a quick recap before a call, log a note after, or draft a follow-up. The account owner or an admin turns it on first, and nothing is saved or sent until you approve it."
+      },
+      {
+        "label": "The fine print",
+        "text": "Check every fact, date and photo before it goes out, and check deadlines against the signed documents. Label staged photos as virtually staged and keep the original."
+      }
+    ]
+  },
+  "field": {
+    "question": "\"Am I already behind on AI?\"",
+    "answer": "No. In a PNC Bank sample, only about 6% of US households were paying for an AI subscription in November. You've already built a Second Brain, so you have a head start. Pick one job you do every week, hand it to ChatGPT in January, and leave the rest alone until that one sticks."
+  },
+  "quickHits": [
+    {
+      "title": "ChatGPT can see what you see",
+      "text": "On Plus and Pro, start a voice chat in the phone app and tap the video button. Point it at a confusing form or an old water heater and ask out loud. Keep client files out of the shot, and leave wiring and repairs to a pro."
+    },
+    {
+      "title": "Custom GPTs are gone",
+      "text": "OpenAI switched them off for most accounts on December 11. If you had one for listings or emails, rebuild it as a project: paste in the same instructions and add your best examples. Your old chats with it are still in your history."
+    },
+    {
+      "title": "Get an early look at your taxes",
+      "text": "Ask ChatGPT to \"run a tax checkup\". It's free in the US on personal plans and estimates what you may owe or get back for 2026. It doesn't file or pay anything. Commission income has its own wrinkles, so take the number to your accountant."
+    },
+    {
+      "title": "Two dates for the desktop app",
+      "text": "Your Second Brain lives in the ChatGPT desktop app, so check yours. On January 15, official support ends for Macs with an Intel chip (look under the Apple menu, About This Mac). The app you have keeps working, but fixes aren't promised. On January 30, the older app, ChatGPT Classic, retires on Mac and Windows. Move to the new one before then."
+    }
+  ],
+  "offer": {
+    "label": "For workshop alumni",
+    "heading": "Start the year with a hand",
+    "text": "You built your Second Brain with me at the workshop, so this one's on me: a free 30-minute session for any of your AI needs, big or small. Bring your 90-day plan, a stuck prompt, or the one job you'd love off your plate. Just reply \"call\" and we'll find a time."
+  },
+  "ps": "Next issue: a scam check for the text or wire email that feels a little off. Paste it in, and ChatGPT walks you through the warning signs before you click."
+}
